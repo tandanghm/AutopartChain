@@ -1,0 +1,11 @@
+[
+  {
+    "name": "AutoPartPrivateCollection",
+    "policy": "OR('AutoCraftMfgMSP.member')",
+    "requiredPeerCount": 1,
+    "maxPeerCount": 1,
+    "blockToLive": 0,
+    "memberOnlyRead": true,
+    "memberOnlyWrite": true
+  }
+]

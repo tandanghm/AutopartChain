@@ -1,0 +1,71 @@
+{
+  "name": "autopartchain-org1",
+  "version": "1.0.0",
+  "client": {
+    "organization": "AutoCraftMfg",
+    "connection": {
+      "timeout": {
+        "peer": { "endorser": "300" },
+        "orderer": "300"
+      }
+    }
+  },
+  "organizations": {
+    "AutoCraftMfg": {
+      "mspid": "AutoCraftMfgMSP",
+      "peers": ["peer0.org1.autopartchain.com", "peer1.org1.autopartchain.com"],
+      "certificateAuthorities": ["ca.org1.autopartchain.com"]
+    }
+  },
+  "peers": {
+    "peer0.org1.autopartchain.com": {
+      "url": "grpcs://localhost:7051",
+      "tlsCACerts": {
+        "path": "../network/organizations/peerOrganizations/org1.autopartchain.com/peers/peer0.org1.autopartchain.com/tls/ca.crt"
+      },
+      "grpcOptions": {
+        "ssl-target-name-override": "peer0.org1.autopartchain.com",
+        "hostnameOverride": "peer0.org1.autopartchain.com"
+      }
+    },
+    "peer1.org1.autopartchain.com": {
+      "url": "grpcs://localhost:7061",
+      "tlsCACerts": {
+        "path": "../network/organizations/peerOrganizations/org1.autopartchain.com/peers/peer1.org1.autopartchain.com/tls/ca.crt"
+      },
+      "grpcOptions": {
+        "ssl-target-name-override": "peer1.org1.autopartchain.com"
+      }
+    }
+  },
+  "orderers": {
+    "orderer.autopartchain.com": {
+      "url": "grpcs://localhost:7050",
+      "tlsCACerts": {
+        "path": "../network/organizations/ordererOrganizations/autopartchain.com/orderers/orderer.autopartchain.com/msp/tlscacerts/tlsca.autopartchain.com-cert.pem"
+      },
+      "grpcOptions": {
+        "ssl-target-name-override": "orderer.autopartchain.com"
+      }
+    }
+  },
+  "channels": {
+    "autoparts-channel": {
+      "orderers": ["orderer.autopartchain.com"],
+      "peers": {
+        "peer0.org1.autopartchain.com": {
+          "endorsingPeer": true,
+          "chaincodeQuery": true,
+          "ledgerQuery": true,
+          "eventSource": true
+        },
+        "peer1.org1.autopartchain.com": {
+          "endorsingPeer": false,
+          "chaincodeQuery": true,
+          "ledgerQuery": true,
+          "eventSource": false
+        }
+      }
+    }
+  }
+}

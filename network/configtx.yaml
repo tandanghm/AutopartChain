@@ -1,0 +1,148 @@
+# configtx.yaml
+# File inti yang mendefinisikan policy, channel profile, dan organisasi.
+
+Organizations:
+  - &OrdererOrg
+    Name: OrdererOrg
+    ID: OrdererMSP
+    MSPDir: organizations/ordererOrganizations/autopartchain.com/msp
+    Policies:
+      Readers:
+        Type: Signature
+        Rule: "OR('OrdererMSP.member')"
+      Writers:
+        Type: Signature
+        Rule: "OR('OrdererMSP.member')"
+      Admins:
+        Type: Signature
+        Rule: "OR('OrdererMSP.admin')"
+
+  - &AutoCraftMfg
+    Name: AutoCraftMfgMSP
+    ID: AutoCraftMfgMSP
+    MSPDir: organizations/peerOrganizations/org1.autopartchain.com/msp
+    Policies:
+      Readers:
+        Type: Signature
+        Rule: "OR('AutoCraftMfgMSP.admin', 'AutoCraftMfgMSP.peer', 'AutoCraftMfgMSP.client')"
+      Writers:
+        Type: Signature
+        Rule: "OR('AutoCraftMfgMSP.admin', 'AutoCraftMfgMSP.client')"
+      Admins:
+        Type: Signature
+        Rule: "OR('AutoCraftMfgMSP.admin')"
+      Endorsement:
+        Type: Signature
+        Rule: "OR('AutoCraftMfgMSP.peer')"
+    AnchorPeers:
+      - Host: peer0.org1.autopartchain.com
+        Port: 7051
+
+  - &NusaDistOtomotif
+    Name: NusaDistOtomotifMSP
+    ID: NusaDistOtomotifMSP
+    MSPDir: organizations/peerOrganizations/org2.autopartchain.com/msp
+    Policies:
+      Readers:
+        Type: Signature
+        Rule: "OR('NusaDistOtomotifMSP.admin', 'NusaDistOtomotifMSP.peer', 'NusaDistOtomotifMSP.client')"
+      Writers:
+        Type: Signature
+        Rule: "OR('NusaDistOtomotifMSP.admin', 'NusaDistOtomotifMSP.client')"
+      Admins:
+        Type: Signature
+        Rule: "OR('NusaDistOtomotifMSP.admin')"
+      Endorsement:
+        Type: Signature
+        Rule: "OR('NusaDistOtomotifMSP.peer')"
+    AnchorPeers:
+      - Host: peer0.org2.autopartchain.com
+        Port: 9051
+
+Capabilities:
+  Channel: &ChannelCapabilities
+    V2_0: true
+  Orderer: &OrdererCapabilities
+    V2_0: true
+  Application: &ApplicationCapabilities
+    V2_5: true
+
+Application: &ApplicationDefaults
+  Organizations:
+  Policies:
+    Readers:
+      Type: ImplicitMeta
+      Rule: "ANY Readers"
+    Writers:
+      Type: ImplicitMeta
+      Rule: "ANY Writers"
+    Admins:
+      Type: ImplicitMeta
+      Rule: "MAJORITY Admins"
+    LifecycleEndorsement:
+      Type: ImplicitMeta
+      Rule: "MAJORITY Endorsement"
+    Endorsement:
+      Type: ImplicitMeta
+      Rule: "MAJORITY Endorsement"
+  Capabilities:
+    <<: *ApplicationCapabilities
+
+Orderer: &OrdererDefaults
+  OrdererType: etcdraft
+  Addresses:
+    - orderer.autopartchain.com:7050
+  EtcdRaft:
+    Consenters:
+      - Host: orderer.autopartchain.com
+        Port: 7050
+        ClientTLSCert: organizations/ordererOrganizations/autopartchain.com/orderers/orderer.autopartchain.com/tls/server.crt
+        ServerTLSCert: organizations/ordererOrganizations/autopartchain.com/orderers/orderer.autopartchain.com/tls/server.crt
+  BatchTimeout: 2s
+  BatchSize:
+    MaxMessageCount: 10
+    AbsoluteMaxBytes: 99 MB
+    PreferredMaxBytes: 512 KB
+  Organizations:
+  Policies:
+    Readers:
+      Type: ImplicitMeta
+      Rule: "ANY Readers"
+    Writers:
+      Type: ImplicitMeta
+      Rule: "ANY Writers"
+    Admins:
+      Type: ImplicitMeta
+      Rule: "MAJORITY Admins"
+    BlockValidation:
+      Type: ImplicitMeta
+      Rule: "ANY Writers"
+  Capabilities:
+    <<: *OrdererCapabilities
+
+Channel: &ChannelDefaults
+  Policies:
+    Readers:
+      Type: ImplicitMeta
+      Rule: "ANY Readers"
+    Writers:
+      Type: ImplicitMeta
+      Rule: "ANY Writers"
+    Admins:
+      Type: ImplicitMeta
+      Rule: "MAJORITY Admins"
+  Capabilities:
+    <<: *ChannelCapabilities
+
+Profiles:
+  AutoPartsGenesis:
+    <<: *ChannelDefaults
+    Orderer:
+      <<: *OrdererDefaults
+      Organizations:
+        - *OrdererOrg
+    Application:
+      <<: *ApplicationDefaults
+      Organizations:
+        - *AutoCraftMfg
+        - *NusaDistOtomotif
