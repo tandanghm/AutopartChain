@@ -1,18 +1,6 @@
 # AutoPartChain — Sistem Pelacakan Rantai Pasok Suku Cadang Otomotif
 ## Implementasi Enterprise Blockchain menggunakan Hyperledger Fabric v2.5
-
----
-
-## Anggota Kelompok
-
-| No | Nama | NIM | Peran |
-|----|------|-----|-------|
-| 1 | Rizky Firmansyah | 21101001 | Infrastruktur & DevOps |
-| 2 | Dinda Ayu Pratiwi | 21101002 | Chaincode Developer (Smart Contract) |
-| 3 | Muhammad Faiz | 21101003 | Backend Developer (SDK Integration) |
-| 4 | Siti Nuraini | 21101004 | Frontend & QA Tester |
-
----
+## KELOMPOK 12
 
 ## Prasyarat
 
